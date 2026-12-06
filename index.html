@@ -1,504 +1,625 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="generator" content="HTML Tidy for HTML5 for Linux version 5.2.0">
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Hanzhe Hu's Homepage">
   <meta name="author" content="Hanzhe Hu">
   <link rel="icon" href="./file/scs-logo.webp">
   <title>Hanzhe Hu</title>
-  <link href="./style.css" rel="stylesheet" type="text/css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,700&family=EB+Garamond:wght@600&display=swap" rel="stylesheet">
   <script src="https://kit.fontawesome.com/d4de99971f.js" crossorigin="anonymous"></script>
-  <script>
-  function toggleblock(blockId)
-{
-    var block = document.getElementById(blockId);
-    if (block.style.display == 'none') {
-    	block.style.display = 'block' ;
-    } else {
-    	block.style.display = 'none' ;
+  <style>
+    :root {
+      --accent: #a31f34;      /* CMU red, as in the current site */
+      --ink: #1f2328;
+      --body: #33383f;
+      --muted: #6a7079;
+      --line: #e4e4e4;
+      --rule: #808080;        /* section underline, same gray as the old <hr> */
+      --link: #0b63b6;
+      --pill: #cdd5de;
+      --bg: #ececec;
+      --card: #ffffff;
+      --feature: #fbf6e9;     /* highlight for recent work */
+      --callout: #fbeef0;
     }
-}
-</script>
-<script>
-  function hideblock(blockId)
-{
-    var block = document.getElementById(blockId);
-    block.style.display = 'none' ;
-}
-</script>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 17px/1.6 "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+    .page {
+      max-width: 1080px;      /* 1000px content + 40px padding each side, same as the current site */
+      margin: 12px auto 32px; /* small gap under the browser bar */
+      padding: 0 40px 28px;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    /* ---------- top navigation (inside the card) ---------- */
+    .topnav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+      margin: 0 -40px; padding: 4px 26px 0;
+      background: var(--card); border-bottom: 1px solid var(--line);
+      border-radius: 10px 10px 0 0;
+    }
+    .topnav::-webkit-scrollbar { display: none; }
+    .topnav a {
+      flex: none; padding: 12px 14px 9px; margin-bottom: -1px;
+      color: var(--muted); font-size: 1rem; font-weight: 600; white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .topnav a:hover { color: var(--ink); text-decoration: none; }
+    .topnav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ---------- intro: photo + icons left; name and bio right ---------- */
+    .hero { padding-top: 18px; }
+    h1 { margin: 0 0 16px; font-family: "EB Garamond", Garamond, Georgia, serif; font-size: 2.4rem; line-height: 1.15; font-weight: 600; color: var(--ink); }
+    .hero-grid {
+      display: grid; grid-template-columns: 180px 1fr;
+      grid-template-areas: ". name" "photo bio"; column-gap: 40px; align-items: start;
+    }
+    .hero-grid h1 { grid-area: name; }
+    /* photo starts level with the first line of the bio, not the name */
+    .photo-col { grid-area: photo; }
+    .bio { grid-area: bio; }
+    .bio > :last-child { margin-bottom: 0; }
+    .bio p { margin: 0 0 12px; }
+    .callout {
+      background: var(--callout); border-left: 3px solid var(--accent);
+      padding: 9px 14px; border-radius: 0 6px 6px 0;
+      color: var(--ink); font-weight: 700; font-style: italic;
+    }
+    .photo { width: 100%; height: auto; display: block; margin-top: 6px; border-radius: 8px; }
+    /* icon row sits under the photo and spans its width */
+    .icons { display: flex; justify-content: space-between; margin-top: 14px; }
+    .icons a {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid var(--pill); color: var(--ink); font-size: .9rem;
+      transition: border-color .15s, color .15s;
+    }
+    .icons a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .svg-icon { width: 15px; height: 15px; fill: currentColor; display: block; }
+    .svg-icon.x-icon { width: 13px; height: 13px; }
+    .email { margin-top: 10px; font-size: .85rem; line-height: 1.5; color: var(--muted); text-align: center; }
+
+    /* ---------- sections ---------- */
+    h2 {
+      margin: 44px 0 14px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--accent); font-size: 1.35rem; font-weight: 700;
+    }
+    h2 .note { font-size: .95rem; font-weight: 400; color: var(--muted); }
+    h3 {
+      margin: 26px 0 4px; font-size: .85rem; font-weight: 700;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
+    }
+
+    /* news */
+    .news { list-style: none; margin: 0; padding: 0; }
+    .news li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 2px 0; }
+    .news .date { color: var(--muted); font-variant-numeric: tabular-nums; }
+    details > summary {
+      cursor: pointer; color: var(--link); margin: 6px 0 2px; font-size: .95rem;
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::before { content: "▸ "; }
+    details[open] > summary::before { content: "▾ "; }
+    details > summary:hover { color: var(--accent); }
+
+    /* experience / services */
+    .rows .row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 5px 0; }
+    .rows .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .rows strong { color: var(--ink); }
+    .svc .what { color: var(--ink); font-weight: 600; }
+    .exp .row { align-items: center; padding: 7px 0; }
+    .org { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 44px; height: 44px; flex: none; padding: 8px;
+      border: 1px solid var(--line); border-radius: 10px; background: #fff;
+      object-fit: contain;
+    }
+    .logo.seal { padding: 4px; }                  /* round university seals fill more of the box */
+    .logo.tile { padding: 0; border-color: transparent; }  /* CMU's logo is itself a red square */
+
+    /* publications */
+    .pub {
+      display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center;
+      padding: 16px; margin: 0 -16px; border-radius: 10px;
+    }
+    .pub.featured { background: var(--feature); }
+    .pub + .pub { margin-top: 6px; }
+    .thumb {
+      width: 240px; aspect-ratio: 2 / 1; overflow: hidden;
+      border-radius: 8px; background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,.18);
+    }
+    .thumb img, .thumb video { width: 100%; height: 100%; display: block; }
+    .thumb img { object-fit: contain; }
+    .thumb video { object-fit: cover; }
+    .ptitle { color: var(--ink); font-weight: 700; font-size: 1.05rem; line-height: 1.35; margin-bottom: 2px; }
+    .authors a { color: inherit; }
+    .authors a:hover { color: var(--accent); }
+    .authors .me { color: var(--ink); font-weight: 700; }
+    .venue { color: var(--muted); font-style: italic; }
+    .venue b { color: var(--ink); font-style: normal; }
+    .tag {
+      display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 4px;
+      background: var(--accent); color: #fff;
+      font-size: .74rem; font-weight: 700; font-style: normal; letter-spacing: .02em;
+      vertical-align: 2px;
+    }
+    .btns { margin-top: 6px; }
+    .btns a {
+      display: inline-block; margin: 0 6px 4px 0; padding: 0 11px;
+      border: 1px solid var(--pill); border-radius: 999px;
+      font-size: .88rem; line-height: 1.75;
+    }
+    .btns a:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* lists */
+    ul.plain { margin: 0; padding-left: 20px; }
+    ul.plain li { padding: 1px 0; }
+    ul.plain li::marker { color: var(--accent); }
+
+    footer { margin-top: 52px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+    /* ---------- phones ---------- */
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .page { margin: 0; padding: 0 18px 20px; border-radius: 0; box-shadow: none; }
+      .topnav { margin: 0 -18px; padding: 0 8px; border-radius: 0; }
+      .topnav a { padding: 12px 10px 9px; font-size: .95rem; }
+      .hero { padding-top: 16px; }
+      h1 { font-size: 1.95rem; margin-bottom: 14px; }
+      .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "name" "photo" "bio"; }
+      .photo-col { margin-bottom: 18px; }
+      .photo { width: 170px; margin: 0; }
+      .icons { justify-content: flex-start; gap: 10px; }
+      .icons a { width: 40px; height: 40px; font-size: 1.05rem; }
+      .svg-icon { width: 18px; height: 18px; }
+      .svg-icon.x-icon { width: 15px; height: 15px; }
+      .email { text-align: left; }
+      h2 { margin-top: 36px; }
+      h2 .note { display: block; font-size: .85rem; line-height: 1.4; margin-top: 2px; }
+      .pub { grid-template-columns: 1fr; gap: 12px; padding: 14px; margin: 0 -14px; }
+      .thumb { width: 100%; max-width: 440px; }
+      .rows .row { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+      .news li { grid-template-columns: 70px 1fr; gap: 8px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <table width="95%" border="0" align="center">
-      <tbody>
-        <tr>
-          <td width="20%">
-            <div align="center"><img src="./image/homepage/hhz_202302.jpeg" width="200" height="240" align="middle"  ></div>
-          </td>
-          <td width="80%">
-            <div align="justify">
-              <table width="100%" border="0">
-                <tbody>
-                  <tr>
-                    <td width="5%" height="65" valign="top"></td>
-                    <td width="90%" valign="top">
-                      <table width="100%" border="0" align="center">
-                        <tbody>
-                          <tr>
-                            <td align="center"><span class="textpageheader">Hanzhe Hu</span></td>
-                          </tr>
-                          <tr>
-                            <td align="center">
-                              <tr>
-                                <td align="center">
-                                  <a href="https://scholar.google.com/citations?user=LjTCVxAAAAAJ&hl=en"><i class="fas fa-user-graduate"></i> Google Scholar</a> /
-                                  <a href="https://github.com/hzhupku"><i class="fab fa-github"></i> GitHub</a> /
-                                  <!--<a href="mailto:hanzheh@cs.cmu.edu"><i class="far fa-envelope"></i> Email</a> /-->
-                                  <a href="javascript:toggleblock('email')"><i class="far fa-envelope"></i> Email</a> /
-                                  <a href="https://twitter.com/hanzhe_hu"><i class="fab fa-twitter"></i> Twitter</a> /
-                                  <a href="https://www.linkedin.com/in/hanzhe-hu-430121152/"><i class="fab fa-linkedin"></i> LinkedIn</a> /
-                                  <a href="./file/CV_Hanzhe.pdf"><i class="fas fa-book"></i></i> CV</a> 
-                                  <pre xml:space="preserve" id="email" style="font-size: 14px">hanzheh [at] cs.cmu.edu, huhz [at] pku.edu.cn
-                                  </pre>
-                                  <script xml:space="preserve" language="JavaScript">
-                                    hideblock('email');
-                                    </script>
-                                </td>
-                              </tr>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td align="justify">
-                              <p class="papertext">
-                                I am a final-year Ph.D. candidate at the <a target="_blank" href="https://www.cs.cmu.edu/">School of Computer Science</a> at <a target="_blank" href="https://www.cmu.edu/">Carnegie Mellon University</a>, advised by Prof. <a target="_blank" href="https://shubhtuls.github.io/">Shubham Tulsiani</a>. I am part of the <a target="_blank" href="http://vision.cs.cmu.edu/">CMU Computer Vision Group</a>. During my Ph.D., I have interned at <a target="_blank" href="https://ai.meta.com/research/">Meta FAIR</a> and <a target="_blank" href="https://research.adobe.com/">Adobe Research</a>. I obtained my Master's degree in Computer Science from the <a target="_blank" href="https://eecs.pku.edu.cn/en/">School of EECS</a>
-                                at <a target="_blank" href="http://english.pku.edu.cn/">Peking University</a>,
-                                where I was advised by Prof. <a target="_blank" href="http://www.liweiwang-pku.com/">Liwei Wang</a>. <!--Prior to PKU, I got my Bachelor's degree in Physics from <a target="_blank" href="http://www.nju.edu.cn/">Nanjing University</a>
-                                and worked at <a target="_blank" href="http://www.lamda.nju.edu.cn/MainPage.ashx">LAMDA</a> of NJU led by Prof. <a target="_blank" href="https://cs.nju.edu.cn/zhouzh/">Zhihua Zhou</a>. I spent a wonderful summer in 2021 doing internship at <a target="_blank" href="https://ucsd.edu/">UCSD</a>, advised by Prof. <a target="_blank" href="https://xiaolonw.github.io/">Xiaolong Wang</a>.-->
-                                I also worked with Dr. <a target="_blank" href="https://ancientmooner.github.io/">Han Hu</a> at <a target="_blank" href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/">Microsoft Research Asia (MSRA)</a> and Prof. <a target="_blank" href="https://xiaolonw.github.io/">Xiaolong Wang</a> at <a target="_blank" href="https://ucsd.edu/">UCSD</a>. <!--I got my Bachelor's degree in Physics from <a target="_blank" href="http://www.nju.edu.cn/">Nanjing University</a>.-->
-                              </p>
-                              <p class="papertext">
-                                My research interests lie in computer vision and machine learning. Currently, I am working on video world models, unified 3D models and reasoning-based visual generation.
-                                <!--<p> Here is my <a target="_blank" href="./files/CV_Hanzhe.pdf">resume</a>.
-                                  You can also view my <a href="https://scholar.google.com/citations?user=LjTCVxAAAAAJ&hl=en">Google Scholar profile</a>. </p>-->
-                              </p>
-                              <p class="papertext">
-                                <strong><em>I am looking for full-time research positions in industry. If you are interested, please feel free to contact me.</em></strong>
-                              </p>
-                              <p class="papertext">
-                                I am always open to research collaborations. Feel free to reach out.
-                              </p>
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </td>
-          <td width="10%">
-            <div align="center">
-              <table width="100%" border="0"></table>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+<main class="page">
 
+  <nav class="topnav" aria-label="Sections">
+    <a href="#home" class="active">Home</a>
+    <a href="#news">News</a>
+    <a href="#experience">Experience</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#service">Service</a>
+    <a href="#awards">Awards</a>
+  </nav>
 
-    <span class="textsectionheader2">News</span>
-    <hr>
-    <ul type="square">
-      <li>(09/2026) One paper is accepted by NeurIPS2026!</li>
-      <li>(02/2025) One paper is accepted by CVPR2025!</li>
-      <!-- <li>(05/2024) I joined Adobe as a research scientist intern!</li> -->
-      <li>(02/2024) One paper is accepted by CVPR2024!</li>
-      <li>(08/2022) I started my PhD at CMU SCS. </li>
-      <li>(07/2022) One paper is accepted by ECCV2022! </li>
-      <li>(06/2022) I graduated from Peking University! </li>
-      <!-- <li>(11/2021) Two papers are submitted to CVPR2022. </li> -->
-      <li>(09/2021) One paper is accepted by NeurIPS2021 as <b>Spotlight</b>! </li>
-      <li>(07/2021) One paper is accepted by ICCV2021!</li>
-      <li>(07/2021) I am selected as "<strong>Top 10 Outstanding Researcher</strong>" (学术十杰), EECS of Peking University!</li>
-      <!-- <li>(05/2021) One paper is submitted to NeurIPS2021.</li> -->
-      <li>(03/2021) One paper is accepted by CVPR2021!</li>
-      <li>(12/2020) One paper is accepted by AAAI2021!</li>
-      <li>(07/2020) One paper is accepted by ECCV2020!</li>
-      <li>(06/2020) One paper is accepted by ICPR2020.</li>
-      <li>(03/2020) One paper is accepted by CVPR2020!</li>
-      <li>(09/2019) I began my graudate study in CS at PKU.</li>
+  <!-- ================= Home ================= -->
+  <section id="home" class="hero">
+    <div class="hero-grid">
+      <h1>Hanzhe Hu</h1>
+      <div class="photo-col">
+        <img class="photo" src="./image/opt/hhz_202302.jpg" width="400" height="457" alt="Hanzhe Hu">
+        <div class="icons">
+          <a href="#email" id="email-toggle" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://scholar.google.com/citations?user=LjTCVxAAAAAJ&hl=en" title="Google Scholar" aria-label="Google Scholar"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a>
+          <a href="https://twitter.com/hanzhe_hu" title="Twitter / X" aria-label="Twitter"><svg class="svg-icon x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/hanzhe-hu-430121152/" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/hzhupku" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <div class="email" id="email" hidden>hanzheh [at] cs.cmu.edu<br>huhz [at] pku.edu.cn</div>
+      </div>
+      <div class="bio">
+        <p>
+          I am a final-year Ph.D. candidate at the <a target="_blank" href="https://www.cs.cmu.edu/">School of Computer Science</a> at <a target="_blank" href="https://www.cmu.edu/">Carnegie Mellon University</a>, advised by Prof. <a target="_blank" href="https://shubhtuls.github.io/">Shubham Tulsiani</a>. I am part of the <a target="_blank" href="http://vision.cs.cmu.edu/">CMU Computer Vision Group</a>. During my Ph.D., I have interned at <a target="_blank" href="https://ai.meta.com/research/">Meta FAIR</a> and <a target="_blank" href="https://research.adobe.com/">Adobe Research</a>. I obtained my Master's degree in Computer Science from the <a target="_blank" href="https://eecs.pku.edu.cn/en/">School of EECS</a> at <a target="_blank" href="http://english.pku.edu.cn/">Peking University</a>, where I was advised by Prof. <a target="_blank" href="http://www.liweiwang-pku.com/">Liwei Wang</a>. I also worked with Dr. <a target="_blank" href="https://ancientmooner.github.io/">Han Hu</a> at <a target="_blank" href="https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/">Microsoft Research Asia (MSRA)</a> and Prof. <a target="_blank" href="https://xiaolonw.github.io/">Xiaolong Wang</a> at <a target="_blank" href="https://ucsd.edu/">UCSD</a>.
+        </p>
+        <p>
+          My research interests lie in computer vision and machine learning. I have had research experience in  Video World Models, 3D Reconstruction, 3D Generation, Label-efficient Learning and 2D Image Perception.
+         I am always open to research collaborations. Feel free to reach out.
+        </p>
+        <p class="callout">
+          I am graduating in Spring 2027 and looking for full-time research scientist positions in industry. If you are interested, please feel free to contact me.
+        </p>
+ 
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= News ================= -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">11/2026</span><span>Three papers are submitted CVPR 2027.</span></li>
+      <li><span class="date">09/2026</span><span>One paper is accepted by NeurIPS 2026!</span></li>
+      <li><span class="date">02/2025</span><span>One paper is accepted by CVPR 2025!</span></li>
+      <li><span class="date">02/2024</span><span>One paper is accepted by CVPR 2024!</span></li>
+      <li><span class="date">08/2022</span><span>I started my Ph.D. at CMU SCS.</span></li>
+      <li><span class="date">07/2022</span><span>One paper is accepted by ECCV 2022!</span></li>
     </ul>
-    
-    <br>
-    
-    <span class="textsectionheader2">Publications</span> (Full list can be found <a href="https://scholar.google.com/citations?user=LjTCVxAAAAAJ&hl=en">here</a>.)
-    <hr>
-    <strong> </strong>
-    <table width="100%" border="0" cellspacing="18">
-      <tr>
-        <td width="26%"><video src="./image/pubpage/Uni3D.mp4" width="240" height="120" class="papericon" style="object-fit: cover;" autoplay muted loop playsinline></video></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong> Unified Multi-view Reconstruction and View Synthesis for Scalable Visual Geometry&nbsp;Learning
-          </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>,
+    <details>
+      <summary>Show older news</summary>
+      <ul class="news">
+        <li><span class="date">06/2022</span><span>I graduated from Peking University!</span></li>
+        <li><span class="date">09/2021</span><span>One paper is accepted by NeurIPS 2021 as <b>Spotlight</b>!</span></li>
+        <li><span class="date">07/2021</span><span>One paper is accepted by ICCV 2021!</span></li>
+        <li><span class="date">07/2021</span><span>I am selected as "<b>Top 10 Outstanding Researcher</b>" (学术十杰), EECS of Peking University!</span></li>
+        <li><span class="date">03/2021</span><span>One paper is accepted by CVPR 2021!</span></li>
+        <li><span class="date">12/2020</span><span>One paper is accepted by AAAI 2021!</span></li>
+        <li><span class="date">07/2020</span><span>One paper is accepted by ECCV 2020!</span></li>
+        <li><span class="date">06/2020</span><span>One paper is accepted by ICPR 2020.</span></li>
+        <li><span class="date">03/2020</span><span>One paper is accepted by CVPR 2020!</span></li>
+        <li><span class="date">09/2019</span><span>I began my graduate study in CS at PKU.</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= Experience ================= -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="rows exp">
+      <div class="row">
+        <span class="when">May 2026 – Nov 2026</span>
+        <span class="org"><img class="logo" src="./image/logos/meta.svg" alt="Meta"><span><strong>Meta Superintelligence Labs, FAIR</strong>, New York, NY<br>Research Scientist Intern</span></span>
+      </div>
+      <div class="row">
+        <span class="when">May 2024 – Jan 2025</span>
+        <span class="org"><img class="logo" src="./image/logos/adobe.svg" alt="Adobe"><span><strong>Adobe Research</strong>, San Jose, CA<br>Research Scientist Intern</span></span>
+      </div>
+      <div class="row">
+        <span class="when">Aug 2022 – Now</span>
+        <span class="org"><img class="logo tile" src="./image/logos/cmu.png" alt="Carnegie Mellon University"><span><strong>Carnegie Mellon University</strong>, Pittsburgh, PA<br>Ph.D. Candidate, School of Computer Science</span></span>
+      </div>
+      <div class="row">
+        <span class="when">May 2021 – Dec 2021</span>
+        <span class="org"><img class="logo seal" src="./image/logos/ucsd.png" alt="UC San Diego"><span><strong>UC San Diego</strong>, San Diego, CA<br>Research Intern</span></span>
+      </div>
+      <div class="row">
+        <span class="when">Mar 2021 – Jun 2021</span>
+        <span class="org"><img class="logo" src="./image/logos/microsoft.svg" alt="Microsoft"><span><strong>Microsoft Research</strong>, Beijing, China<br>Research Intern</span></span>
+      </div>
+      <div class="row">
+        <span class="when">Sep 2019 – Jun 2022</span>
+        <span class="org"><img class="logo seal" src="./image/logos/pku.png" alt="Peking University"><span><strong>Peking University</strong>, Beijing, China<br>M.S. in Computer Science, School of EECS</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Publications ================= -->
+  <section id="publications">
+    <h2>Publications <span class="note">(full list on <a href="https://scholar.google.com/citations?user=LjTCVxAAAAAJ&hl=en">Google Scholar</a>; * equal contribution)</span></h2>
+
+    <div class="pub featured">
+      <div class="thumb"><video src="./image/opt/Uni3D.mp4" autoplay muted loop playsinline></video></div>
+      <div>
+        <div class="ptitle">Unified Multi-view Reconstruction and View Synthesis for Scalable Visual Geometry Learning</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://shubhtuls.github.io/">Shubham Tulsiani</a>
-          <br>arXiv, 2026<em><span style="color: red;"> [New]</span></em><br>
-          <a href="https://arxiv.org/pdf/2612.02440">[Paper]</a>
-          <a href="https://uni3d-proj.github.io/">[Project]</a>
-          <a href="https://github.com/hzhupku/Uni3D">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><video src="./image/pubpage/NeurIPS2026.mp4" width="240" height="120" class="papericon" style="object-fit: cover;" autoplay muted loop playsinline></video></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong> Predictive 4D Generation with Latent State Machines
-          </strong><br>
+        </div>
+        <div class="venue">arXiv, 2026<span class="tag">New</span></div>
+        <div class="btns">
+          <a href="https://arxiv.org/pdf/2612.02440">Paper</a>
+          <a href="https://uni3d-proj.github.io/">Project</a>
+          <a href="https://github.com/hzhupku/Uni3D">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub featured">
+      <div class="thumb"><video src="./image/pubpage/NeurIPS2026.mp4" autoplay muted loop playsinline></video></div>
+      <div>
+        <div class="ptitle">Predictive 4D Generation with Latent State Machines</div>
+        <div class="authors">
           <a href="https://yuegao.me/">Yue Gao*</a>,
           <a href="https://chen-geng.com/">Chen Geng*</a>,
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>,
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://fangyunwei.github.io/">Fangyun Wei</a>,
           <a href="https://jeffreyxiang.github.io/">Jianfeng Xiang</a>,
-          <a href="https://jlyang.org/">Jiaolong Yang</a>, <br>
+          <a href="https://jlyang.org/">Jiaolong Yang</a>,
           <a href="https://jiajunwu.com/">Jiajun Wu</a>
-          <br>Neural Information Processing Systems (<strong>NeurIPS</strong>), 2026<br>
-          <a href="https://yuegao.me/lsm/static/pdfs/LSM_NeurIPS_2026.pdf">[Paper]</a>
-          <a href="https://yuegao.me/lsm/">[Project]</a>
-          <!-- <a href="">[Code]</a> (code coming soon) --></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/turbo3d.gif" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong> Turbo3D: Ultra-fast Text-to-3D Generation
-          </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
-          <a href="https://tianweiy.github.io/">Tianwei Yin</a>, 
-          <a href="https://luanfujun.com/">Fujun Luan</a>, 
-          <a href="https://yiweihu.netlify.app/">Yiwei Hu</a>, 
-          <a href="https://www.cs.unc.edu/~airsplay/">Hao Tan</a>, 
-          <a href="https://zexiangxu.github.io/">Zexiang Xu</a>, 
-          <a href="https://sai-bi.github.io/">Sai Bi</a>, <br>
+        </div>
+        <div class="venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2026</div>
+        <div class="btns">
+          <a href="https://yuegao.me/lsm/static/pdfs/LSM_NeurIPS_2026.pdf">Paper</a>
+          <a href="https://yuegao.me/lsm/">Project</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub featured">
+      <div class="thumb"><video src="./image/opt/turbo3d.mp4" autoplay muted loop playsinline></video></div>
+      <div>
+        <div class="ptitle">Turbo3D: Ultra-fast Text-to-3D Generation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
+          <a href="https://tianweiy.github.io/">Tianwei Yin</a>,
+          <a href="https://luanfujun.com/">Fujun Luan</a>,
+          <a href="https://yiweihu.netlify.app/">Yiwei Hu</a>,
+          <a href="https://www.cs.unc.edu/~airsplay/">Hao Tan</a>,
+          <a href="https://zexiangxu.github.io/">Zexiang Xu</a>,
+          <a href="https://sai-bi.github.io/">Sai Bi</a>,
           <a href="https://shubhtuls.github.io/">Shubham Tulsiani*</a>,
-          <a href="https://kai-46.github.io/website/">Kai Zhang*</a> 
-          <!-- <br>arXiv 2024<em><span style="color: red;"> [New]</span></em><br> 
-           <span style="color: red;"> [New]</span>-->
-          <br>IEEE Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2025<br>
-          <a href="https://arxiv.org/pdf/2412.04470">[Paper]</a>
-          <a href="https://turbo-3d.github.io/">[Project]</a>
-          <a href="https://github.com/hzhupku/Turbo3D">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/CVPR2024.gif" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong> MVD-Fusion: Single-view 3D via Depth-consistent Multi-view Generation
-          </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu*</a></strong>, 
-          <a href="https://www.zhiz.dev/">Zhizhuo Zhou*</a>, 
-          <a href="https://varunjampani.github.io/">Varun Jampani</a>, 
+          <a href="https://kai-46.github.io/website/">Kai Zhang*</a>
+        </div>
+        <div class="venue">IEEE Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2025</div>
+        <div class="btns">
+          <a href="https://arxiv.org/pdf/2412.04470">Paper</a>
+          <a href="https://turbo-3d.github.io/">Project</a>
+          <a href="https://github.com/hzhupku/Turbo3D">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub featured">
+      <div class="thumb"><img src="./image/pubpage/CVPR2024.gif" alt="MVD-Fusion"></div>
+      <div>
+        <div class="ptitle">MVD-Fusion: Single-view 3D via Depth-consistent Multi-view Generation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu*</a>,
+          <a href="https://www.zhiz.dev/">Zhizhuo Zhou*</a>,
+          <a href="https://varunjampani.github.io/">Varun Jampani</a>,
           <a href="https://shubhtuls.github.io/">Shubham Tulsiani</a>
-          <br>IEEE Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2024<br>
-          <a href="https://arxiv.org/pdf/2404.03656.pdf">[Paper]</a>
-          <a href="https://mvd-fusion.github.io/">[Project]</a>
-          <a href="https://github.com/zhizdev/mvdfusion">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/ECCV2022.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong> Learning Implicit Feature Alignment Function for Semantic Segmentation </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
-          <a href="https://yinboc.github.io/">Yinbo Chen</a>, 
-          <a href="https://jerryxu.net/">Jiarui Xu</a>, 
-          <a href="https://scholar.google.com/citations?user=ZsgWCyMAAAAJ&hl=en">Shubhankar Borse</a>, 
-          <a href="https://herbertcai.github.io/">Hong Cai</a>, 
-          <a href="https://www.porikli.com/">Fatih Porikli</a>, <br>
+        </div>
+        <div class="venue">IEEE Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2024</div>
+        <div class="btns">
+          <a href="https://arxiv.org/pdf/2404.03656.pdf">Paper</a>
+          <a href="https://mvd-fusion.github.io/">Project</a>
+          <a href="https://github.com/zhizdev/mvdfusion">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <h3>Earlier work</h3>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/ECCV2022.webp" loading="lazy" alt="IFA"></div>
+      <div>
+        <div class="ptitle">Learning Implicit Feature Alignment Function for Semantic Segmentation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
+          <a href="https://yinboc.github.io/">Yinbo Chen</a>,
+          <a href="https://jerryxu.net/">Jiarui Xu</a>,
+          <a href="https://scholar.google.com/citations?user=ZsgWCyMAAAAJ&hl=en">Shubhankar Borse</a>,
+          <a href="https://herbertcai.github.io/">Hong Cai</a>,
+          <a href="https://www.porikli.com/">Fatih Porikli</a>,
           <a href="https://xiaolonw.github.io/">Xiaolong Wang</a>
-          <br>European Conference on Computer Vision (<strong>ECCV</strong>), 2022<br>
-          <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136890479.pdf">[Paper]</a>
-          <a href="https://github.com/hzhupku/IFA">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/NIPS2021.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Semi-Supervised Semantic Segmentation via Adaptive Equalization Learning</strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
-          <a href="https://scholar.google.com/citations?user=-ncz2s8AAAAJ&hl=en">Fangyun Wei</a>, 
-          <a href="https://ancientmooner.github.io/">Han Hu</a>, 
-          <a href="https://scholar.google.com/citations?user=RJ6SuR8AAAAJ&hl=en">Qiwei Ye</a>, 
+        </div>
+        <div class="venue">European Conference on Computer Vision (<b>ECCV</b>), 2022</div>
+        <div class="btns">
+          <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136890479.pdf">Paper</a>
+          <a href="https://github.com/hzhupku/IFA">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/NIPS2021.webp" loading="lazy" alt="AEL"></div>
+      <div>
+        <div class="ptitle">Semi-Supervised Semantic Segmentation via Adaptive Equalization Learning</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
+          <a href="https://scholar.google.com/citations?user=-ncz2s8AAAAJ&hl=en">Fangyun Wei</a>,
+          <a href="https://ancientmooner.github.io/">Han Hu</a>,
+          <a href="https://scholar.google.com/citations?user=RJ6SuR8AAAAJ&hl=en">Qiwei Ye</a>,
           <a href="https://scholar.google.com/citations?user=mgOosuUAAAAJ&hl=en">Jinshi Cui</a>,
           <a href="http://www.liweiwang-pku.com/">Liwei Wang</a>
-          <br>Neural Information Processing Systems (<strong>NeurIPS</strong>), 2021 (<strong style="color:red;">Spotlight</strong>)<br>
-          <a href="https://proceedings.neurips.cc/paper/2021/file/b98249b38337c5088bbc660d8f872d6a-Paper.pdf">[Paper]</a>
-          <a href="https://github.com/hzhupku/SemiSeg-AEL">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/ICCV2021.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Region-aware Contrastive Learning for Semantic Segmentation </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+        </div>
+        <div class="venue">Neural Information Processing Systems (<b>NeurIPS</b>), 2021<span class="tag">Spotlight</span></div>
+        <div class="btns">
+          <a href="https://proceedings.neurips.cc/paper/2021/file/b98249b38337c5088bbc660d8f872d6a-Paper.pdf">Paper</a>
+          <a href="https://github.com/hzhupku/SemiSeg-AEL">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/ICCV2021.webp" loading="lazy" alt="RegionContrast"></div>
+      <div>
+        <div class="ptitle">Region-aware Contrastive Learning for Semantic Segmentation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://scholar.google.com/citations?user=mgOosuUAAAAJ&hl=en">Jinshi Cui</a>,
           <a href="http://www.liweiwang-pku.com/">Liwei Wang</a>
-          <br>International Conference in Computer Vision (<strong>ICCV</strong>), 2021<br>
-          <a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Hu_Region-Aware_Contrastive_Learning_for_Semantic_Segmentation_ICCV_2021_paper.pdf">[Paper]</a>
-          <a href="https://github.com/hzhupku/RegionContrast">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/CVPR2021.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Dense Relation Distillation with Context-aware Aggregation for Few-Shot Object Detection </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+        </div>
+        <div class="venue">International Conference on Computer Vision (<b>ICCV</b>), 2021</div>
+        <div class="btns">
+          <a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Hu_Region-Aware_Contrastive_Learning_for_Semantic_Segmentation_ICCV_2021_paper.pdf">Paper</a>
+          <a href="https://github.com/hzhupku/RegionContrast">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/CVPR2021.webp" loading="lazy" alt="DCNet"></div>
+      <div>
+        <div class="ptitle">Dense Relation Distillation with Context-aware Aggregation for Few-Shot Object Detection</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN">Shuai Bai</a>,
           Aoxue Li,
           <a href="https://scholar.google.com/citations?user=mgOosuUAAAAJ&hl=en">Jinshi Cui</a>,
           <a href="http://www.liweiwang-pku.com/">Liwei Wang</a>
-          <br>IEEE Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2021<br>
-          <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Hu_Dense_Relation_Distillation_With_Context-Aware_Aggregation_for_Few-Shot_Object_Detection_CVPR_2021_paper.pdf">[Paper]</a>
-          <a href="https://github.com/hzhupku/DCNet">[Code]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/AAAI2021.png" width="240" height="100" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Context-aware Graph Convolution Network for Target Re-identification </strong><br>
+        </div>
+        <div class="venue">IEEE Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2021</div>
+        <div class="btns">
+          <a href="https://openaccess.thecvf.com/content/CVPR2021/papers/Hu_Dense_Relation_Distillation_With_Context-Aware_Aggregation_for_Few-Shot_Object_Detection_CVPR_2021_paper.pdf">Paper</a>
+          <a href="https://github.com/hzhupku/DCNet">Code</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/AAAI2021.webp" loading="lazy" alt="CAGCN"></div>
+      <div>
+        <div class="ptitle">Context-aware Graph Convolution Network for Target Re-identification</div>
+        <div class="authors">
           Deyi Ji,
           Haoran Wang,
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           Weihao Gan,
           <a href="https://wuwei-ai.org/">Wei Wu</a>,
           <a href="https://yan-junjie.github.io/">Junjie Yan</a>
-          <br>AAAI Conference on Aritifical Intelligence (<strong>AAAI</strong>), 2021<br>
-          <a href="https://arxiv.org/pdf/2012.04298.pdf">[Paper]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/ECCV2020.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Class-wise Dynamic Graph Convolution for Semantic Segmentation </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+        </div>
+        <div class="venue">AAAI Conference on Artificial Intelligence (<b>AAAI</b>), 2021</div>
+        <div class="btns">
+          <a href="https://arxiv.org/pdf/2012.04298.pdf">Paper</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/ECCV2020.webp" loading="lazy" alt="CDGC"></div>
+      <div>
+        <div class="ptitle">Class-wise Dynamic Graph Convolution for Semantic Segmentation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           Deyi Ji,
           Weihao Gan,
           <a href="https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN">Shuai Bai</a>,
           <a href="https://wuwei-ai.org/">Wei Wu</a>,
           <a href="https://yan-junjie.github.io/">Junjie Yan</a>
-          <br>European Conference on Computer Vision (<strong>ECCV</strong>), 2020<br>
-          <a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123620001.pdf">[Paper]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/ICPR2020.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Boundary-aware Graph Convolution for Semantic Segmentation </strong><br>
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+        </div>
+        <div class="venue">European Conference on Computer Vision (<b>ECCV</b>), 2020</div>
+        <div class="btns">
+          <a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123620001.pdf">Paper</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/ICPR2020.webp" loading="lazy" alt="BGCN"></div>
+      <div>
+        <div class="ptitle">Boundary-aware Graph Convolution for Semantic Segmentation</div>
+        <div class="authors">
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://scholar.google.com/citations?user=mgOosuUAAAAJ&hl=en">Jinshi Cui</a>,
           <a href="https://scholar.google.com/citations?user=LQxSSgYAAAAJ&hl=en">Hongbin Zha</a>
-          <br>International Conference on Pattern Recognition (<strong>ICPR</strong>), 2020<br>
-          <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9412034">[Paper]</a></p>
-        </td>
-      </tr>
-      <tr>
-        <td width="26%"><img src="./image/pubpage/CVPR2020.png" width="240" height="120" class="papericon"></td>
-        <td width="4%"></td>
-        <td width="68%">
-          <p class="papertext"><strong>Adaptive Dilated Network with Self-Correction Supervision for Counting </strong><br>
+        </div>
+        <div class="venue">International Conference on Pattern Recognition (<b>ICPR</b>), 2020</div>
+        <div class="btns">
+          <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9412034">Paper</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="./image/opt/CVPR2020.webp" loading="lazy" alt="ADSCNet"></div>
+      <div>
+        <div class="ptitle">Adaptive Dilated Network with Self-Correction Supervision for Counting</div>
+        <div class="authors">
           <a href="https://scholar.google.com/citations?user=ylhI1JsAAAAJ&hl=zh-CN">Shuai Bai</a>,
           Zhiqun He,
           <a href="http://mmlab.siat.ac.cn/yuqiao/">Yu Qiao</a>,
-          <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>, 
+          <a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a>,
           <a href="https://wuwei-ai.org/">Wei Wu</a>,
           <a href="https://yan-junjie.github.io/">Junjie Yan</a>
-          <br>IEEE Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2020<br>
-          <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Bai_Adaptive_Dilated_Network_With_Self-Correction_Supervision_for_Counting_CVPR_2020_paper.pdf">[Paper]</a></p>
-        </td>
-      </tr>
-      </tbody>
-    </table>
-    
-    <br>
+        </div>
+        <div class="venue">IEEE Conference on Computer Vision and Pattern Recognition (<b>CVPR</b>), 2020</div>
+        <div class="btns">
+          <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Bai_Adaptive_Dilated_Network_With_Self-Correction_Supervision_for_Counting_CVPR_2020_paper.pdf">Paper</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-
-
-    <span class="textsectionheader2">Academic Services</span>
-    <hr>
-
-    <ul type="square" style="margin-left: -10px;">
-      <li>
-      <b>Conference Reviewer</b>
-        <ul type="disc" style="margin-left: -20px;">
-          <li>CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, ACM Siggraph, ACM Siggraph Asia, AISTATS, 3DV, BMVC, WACV</li>
-          <!-- <li>Advances in Neural Information Processing Systems (NeurIPS)</li>
-          <li>International Conference on Machine Learning (ICML)</li>
-          <li>International Conference on Learning Representations (ICLR)</li>
-          <li>ACM Siggraph Asia</li>
-          <li>IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</li>
-          <li>European Conference on Computer Vision (ECCV)</li>
-          <li>International Conference on Computer Vision (ICCV)</li>
-          <li>International Conference on 3D Vision (3DV)</li>
-          <li>British Machine Vision Conference (BMVC)</li>
-          <li>Winter Conference on Applications of Computer Vision (WACV)</li> -->
-        </ul>
-      </li>
-      <li>
-      <b>Journal Reviewer</b>
-      <ul type="disc" style="margin-left: -20px;">
-        <li>TPAMI, TIP, IJCV, TNNLS, TCSVT, Neurocomputing</li>
-        <!-- <li>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</li>
-        <li>IEEE Transactions on Image Processing (TIP)</li>
-        <li>Springer - International Journal of Computer Vision (IJCV)</li>
-        <li>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</li>
-        <li> IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)</li>
-        <li>Elsevier - Neurocomputing</li> -->
-      </ul>
-    </li>
-      <li>
-      <b>Seminar Organizer</b>
-      <ul type="disc" style="margin-left: -20px;">
-        <li>CMU Computer Vision Reading Group</li>
-      </ul>
-      </li>
+  <!-- ================= Teaching ================= -->
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <ul class="plain">
+      <li><a href="https://visual-learning.cs.cmu.edu/">16-824: Visual Learning and Recognition</a>, TA, Spring 2025</li>
+      <li><a href="https://learning3d.github.io/">16-825: Learning for 3D Vision</a>, TA, Fall 2025</li>
     </ul>
+  </section>
 
-    <span class="textsectionheader2">Experience</span>
-    <hr>
-    <ul type="square">
-      <!-- <li>May 2024 - Dec 2024, Adobe Research, San Jose, CA, Research Sceintist Intern</li> -->
+  <!-- ================= Service ================= -->
+  <section id="service">
+    <h2>Academic Services</h2>
+    <div class="rows svc">
+      <div class="row">
+        <span class="what">Conference Reviewer</span>
+        <span>CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, ACM SIGGRAPH, ACM SIGGRAPH Asia, AISTATS, 3DV, BMVC, WACV</span>
+      </div>
+      <div class="row">
+        <span class="what">Journal Reviewer</span>
+        <span>TPAMI, TIP, IJCV, TNNLS, TCSVT, Neurocomputing</span>
+      </div>
+      <div class="row">
+        <span class="what">Seminar Organizer</span>
+        <span>CMU Computer Vision Reading Group</span>
+      </div>
+    </div>
+  </section>
 
-      <style>
-        .exp-bullet {
-          font-size: 130%;
-          position: relative;
-          top: 1px;
-          left: -18px;  /* just enough to tuck it toward the text */
-        }
-      </style>
-      
-      <table style="width:100%; border:0; border-spacing:0;">
-        <tr>
-          <!-- Bullet cell: fixed narrow width -->
-          <td style="width:1px; vertical-align:top;">
-            <span class="exp-bullet">&#x25AA;</span>
-          </td>
-      
-          <!-- Time cell: no padding to minimize bullet-text gap -->
-          <td style="width:200px; vertical-align:top; padding-left:-10px;">
-            May 2026 – Now
-          </td>
-      
-          <!-- Content cell -->
-          <td style="vertical-align:top;">
-            <strong>Meta Superintelligence Labs</strong>, New York, NY<br>
-            Research Scientist Intern
-          </td>
-        </tr>
-
-
-        <tr>
-          <!-- Bullet cell: fixed narrow width -->
-          <td style="width:1px; vertical-align:top;">
-            <span class="exp-bullet">&#x25AA;</span>
-          </td>
-      
-          <!-- Time cell: no padding to minimize bullet-text gap -->
-          <td style="width:200px; vertical-align:top; padding-left:-10px;">
-            May 2024 – Jan 2025
-          </td>
-      
-          <!-- Content cell -->
-          <td style="vertical-align:top;">
-            <strong>Adobe Research</strong>, San Jose, CA<br>
-            Research Scientist Intern
-          </td>
-        </tr>
-      
-        <tr>
-          <td style="width:1px; vertical-align:top;">
-            <span class="exp-bullet">&#x25AA;</span>
-          </td>
-          <td style="width:200px; vertical-align:top; padding-left:-10px;">
-            Mar 2021 – Jun 2021
-          </td>
-          <td style="vertical-align:top;">
-            <strong>Microsoft Research</strong>, Beijing, China<br>
-            Research Intern
-          </td>
-        </tr>
-      </table>
-
-  </ul>
-
-    <span class="textsectionheader2">Teaching</span>
-    <hr>
-    <ul type="square">
-      <li><a href="https://visual-learning.cs.cmu.edu/">16-824: Visual Learning and Recognition.</a> TA, Spring 2025</li>
-      <li><a href="https://learning3d.github.io/">16-825: Learning for 3D Vision.</a> TA, Fall 2025</li>
-    </ul>
-
-    <span class="textsectionheader2">Honors and Awards</span>
-    <hr>
-    <ul type="square">
+  <!-- ================= Awards ================= -->
+  <section id="awards">
+    <h2>Honors and Awards</h2>
+    <ul class="plain">
       <li>Award for Academic Innovation, Peking University, 2021</li>
       <li>Merit Student of Peking University, 2021</li>
       <li>Top 10 Outstanding Researcher (学术十杰), EECS, Peking University, 2021</li>
-      <!-- <li>HUAWEI Scholarship (top 2%), 2021</li> -->
       <li>Scholarship for Outstanding Research, 2020</li>
       <li>Peking University Scholarship, 2019</li>
       <li>Xingquan Scholarship, Nanjing University, 2018</li>
       <li>Scholarship for Outstanding Student, Nanjing University, 2018</li>
     </ul>
 
-    <span class="textsectionheader2">Thesis</span>
-    <hr>
-    <strong> </strong>
-    <table width="100%" border="0">
-    <tr>
-      <td width="100%">
-        <p class="papertext"><strong>Label-Efficient Learning for Object Recognition </strong><br>
-        <strong> <a href="https://hzhupku.github.io/">Hanzhe Hu</a></strong>
-        <br>Master's Thesis, Peking University, 2022<br></p>
-      </td>
-    </tr>
-    </tbody>
-    </table>
+    <h2>Thesis</h2>
+    <div class="ptitle">Label-Efficient Learning for Object Recognition</div>
+    <div class="authors"><a class="me" href="https://hzhupku.github.io/">Hanzhe Hu</a></div>
+    <div class="venue">Master's Thesis, Peking University, 2022</div>
+  </section>
 
-    <!-- <span class="textsectionheader2">Misc</span>
-    <hr>
-    I love traveling and reading books.
-  </script>
-  <script type="text/javascript" src="//rf.revolvermaps.com/0/0/8.js?i=5zvnamk8exm&amp;m=0&amp;c=ff0000&amp;cr1=ffffff&amp;f=arial&amp;l=33" async="async"></script>
-  </p> -->
-
-  <footer style=" text-align: center;">
-<p></p>
-        Copyright &#169 Hanzhe Hu <script>var d = new Date(); document.write(d.getFullYear())</script>
-
-        <p></p>
-            <small><small>
-                <script>
-                    var lastModTime = new Date(document.lastModified);
-                    document.write("Last Modified: "+lastModTime)
-                </script><br>
-            
-            </small></small>       
-  
+  <footer>
+    © <span id="year"></span> Hanzhe Hu &nbsp;·&nbsp; Last updated <span id="updated"></span>
   </footer>
+</main>
 
-  </div>
+<script>
+  // Email addresses are shown on click, as on the current site.
+  document.getElementById('email-toggle').addEventListener('click', function (e) {
+    e.preventDefault();
+    var box = document.getElementById('email');
+    box.hidden = !box.hidden;
+  });
+
+  // Highlight the nav tab of the section currently on screen.
+  var links = {};
+  document.querySelectorAll('.topnav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(links).map(function (id) { return document.getElementById(id); });
+  function updateActive() {
+    var current = sections[0];
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= 100) current = s; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    Object.keys(links).forEach(function (id) { links[id].classList.toggle('active', id === current.id); });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  var mod = new Date(document.lastModified);
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('updated').textContent =
+    mod.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+</script>
 </body>
 </html>
